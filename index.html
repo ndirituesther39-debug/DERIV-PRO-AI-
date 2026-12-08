@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#10131d" />
+  <meta name="description" content="DERIV PRO AI market analysis and trade confirmation dashboard" />
+  <title>DERIV PRO AI</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark">DP</div><div><strong>DERIV PRO <span>AI</span></strong><small>MARKET INTELLIGENCE</small></div></div>
+      <div class="top-actions"><span id="connectionBadge" class="status offline">Not connected</span><button id="connectBtn" class="button primary">Connect Deriv</button></div>
+    </header>
+    <main>
+      <section class="welcome">
+        <div><p class="eyebrow">TRADING WORKSPACE</p><h1>Trade with a plan.<br><span>Not a promise.</span></h1><p class="sub">Analyze market data, review signals and approve each trade yourself.</p></div>
+        <div class="mode-card"><label for="accountMode">ACCOUNT MODE</label><select id="accountMode"><option value="demo">Demo account</option><option value="live">Live account</option></select><small id="modeNote">Demo mode selected. Live execution is locked until configured.</small></div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat"><span>ACCOUNT</span><strong id="accountLabel">Not connected</strong><small>Balance shown after authentication</small></article>
+        <article class="stat"><span>BOT STATUS</span><strong id="botStatus">STOPPED</strong><small id="botStatusNote">No automated orders running</small></article>
+        <article class="stat"><span>TRADE MODE</span><strong>Confirm first</strong><small>Every order requires your approval</small></article>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">01 / ANALYSIS</p><h2>Market analyzer</h2></div><span class="tag">6 MARKET TYPES</span></div>
+        <div class="market-grid" id="marketGrid">
+          <button class="market active" data-market="Accumulators"><b>Accumulators</b><small>Growth / barrier analysis</small></button>
+          <button class="market" data-market="Even & Odd"><b>Even &amp; Odd</b><small>Last digit parity</small></button>
+          <button class="market" data-market="Rise & Fall"><b>Rise &amp; Fall</b><small>Price direction</small></button>
+          <button class="market" data-market="Under & Over"><b>Under &amp; Over</b><small>Digit barrier</small></button>
+          <button class="market" data-market="Matches"><b>Matches</b><small>Specified digit match</small></button>
+          <button class="market" data-market="Differs"><b>Differs</b><small>Specified digit differs</small></button>
+        </div>
+        <div class="controls">
+          <label>Market symbol<select id="symbol"><option>R_10</option><option>R_25</option><option>R_50</option><option>R_75</option><option>R_100</option><option>1HZ10V</option><option>1HZ25V</option><option>1HZ50V</option><option>1HZ75V</option><option>1HZ100V</option></select></label>
+          <label>Sample size<select id="sample"><option value="25">25 ticks</option><option value="50">50 ticks</option><option value="100" selected>100 ticks</option><option value="250">250 ticks</option></select></label>
+          <label>Prediction digit<select id="digit"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
+          <button id="analyzeBtn" class="button primary">Analyze market</button>
+        </div>
+        <div id="analysisResult" class="result empty"><strong>Waiting for market data</strong><p>Connect Deriv and load a real tick sample before generating statistical analysis. No prediction or win rate is fabricated.</p></div>
+      </section>
+
+      <section class="two-col">
+        <section class="panel">
+          <div class="section-heading"><div><p class="eyebrow">02 / AUTOMATION</p><h2>Bot control center</h2></div></div>
+          <label class="field-label" for="botType">Select strategy bot</label>
+          <select id="botType" class="full"><option>Accumulator monitor</option><option>Even / Odd monitor</option><option>Rise / Fall monitor</option><option>Under / Over monitor</option><option>Matches monitor</option><option>Differs monitor</option></select>
+          <div class="form-grid">
+            <label>Stake amount<input id="stake" type="number" min="0.35" step="0.01" value="1"></label>
+            <label>Stop-loss limit<input id="stopLoss" type="number" min="0" step="0.01" value="5"></label>
+            <label>Profit target<input id="profitTarget" type="number" min="0" step="0.01" value="3"></label>
+            <label>Maximum trades<input id="maxTrades" type="number" min="1" max="100" step="1" value="5"></label>
+          </div>
+          <div class="button-row"><button id="startBot" class="button primary">Arm bot</button><button id="stopBot" class="button danger">Emergency stop</button></div>
+          <p class="helper" id="botMessage">Arming a bot only enables signal monitoring. This release does not automatically purchase contracts.</p>
+        </section>
+
+        <section class="panel">
+          <div class="section-heading"><div><p class="eyebrow">03 / APPROVAL</p><h2>Trade confirmation</h2></div><span class="tag warning">MANUAL APPROVAL</span></div>
+          <div id="proposalBox" class="result empty"><strong>No pending proposal</strong><p>When a verified contract proposal is available, its terms will appear here for review.</p></div>
+          <div class="button-row"><button id="approveTrade" class="button primary" disabled>Confirm trade</button><button id="rejectTrade" class="button secondary" disabled>Reject</button></div>
+          <p class="helper" id="approvalMessage">Order execution is disabled in this starter release. No trade will be sent.</p>
+        </section>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading"><div><p class="eyebrow">04 / RECORDS</p><h2>Activity log</h2></div><button id="clearLog" class="button secondary small">Clear log</button></div>
+        <div id="activityLog" class="log"><p class="helper">No activity yet.</p></div>
+      </section>
+
+      <footer><strong>DERIV PRO AI</strong><span>Independent analysis tool · Trading involves risk</span></footer>
+    </main>
+  </div>
+  <script type="module" src="/src.js"></script>
+</body>
+</html>
